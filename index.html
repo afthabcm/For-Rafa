@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- EDIT: Change the name in the browser tab. -->
+  <title>For Rafana 🌙</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@300;400;500&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Birthday cover -->
+  <button id="cover" type="button" onclick="openCover()">
+    <span class="cover-content">
+      <span class="cover-title">Happy Birthday</span>
+
+      <!-- EDIT: Birthday person's name -->
+      <span class="cover-name">Rafana 🤍</span>
+
+      <span class="cover-hint">Tap to open</span>
+    </span>
+  </button>
+
+  <div class="stars" aria-hidden="true"></div>
+
+  <main id="birthday-page" inert>
+    <section class="intro">
+      <p>I couldn’t be there… so I made you this.</p>
+    </section>
+
+    <!-- First tap lights the candle. Second tap opens the letter. -->
+    <section class="candle-section">
+      <button
+        id="candle"
+        class="candle"
+        type="button"
+        onclick="tapCandle()"
+        aria-label="Light the birthday candle"
+      >
+        <span id="flame" class="flame" hidden></span>
+      </button>
+
+      <p id="wishText" aria-live="polite">Tap to light the candle</p>
+    </section>
+
+    <section class="message-section">
+      <p>
+        There are so many things I want to tell you.
+        Some are too big for words.
+        Some are quiet.
+        But all of them are true.<br>
+        <strong class="love-text">I LOVE YOU</strong>
+      </p>
+    </section>
+
+    <!-- EDIT: First birthday letter. It appears after the wish. -->
+    <section id="birthday-letter" class="letter" hidden>
+      <h2>A letter for you 💌</h2>
+    
+      <p>Happyy birthday rafuooo🫠 happy 20th birthday kunjaaami ,it's hard to grasp that I've been basically raising you from 18 huh🤭am I the reason youre this spoiled? Maybe , maybe not 🤭. You know whatt?? I really wanted to be with you for this birthday and celebrate it with you because you always think of this month as a cursed month and you'll have to cry this day and it's the worst day of your life but I dont want to put your peace at risk and make all those worries of yours right , so I'll be patient and wait for some more time to get to see you and I'll properly celebrate in our way , dont worry😉. No matter how much you say you hate birthdays and hate expecting because all you ever got was disappointment but I can see that little girl being excited for her birthday hoping that her loved ones surprises her and gifts her something , it doesn't have to be the exact same thing on her mind ,it just have to be something 🫠. The way her face glows up when she gets something yaaar it's sooo fucking addictive just to watch  and that's the sole reason I wanna spoil her with every little bit of money I earn 🫠. 
+        Youre the best thing ever happened to me rafuooo i was a little hesitant at first to say this because I knew it wasnt true because I had to move on from something from the past but now I've let go of everything and everyone now I can say it with full heart YOU'RE THE BEST THING THAT HAS EVER HAPPENED TO ME🫠. I know youre a little bit sad that youre not my first but you're definitely my last kunjaami🫠, no matter what we have to fight we'll fight together . For YOU and for US. Because youre worth every fight 🤌🏻. We were just some dumb teenagers trying to figure out life maybe we still are trying thats why we hurted each other but still chose each other. You always say bad things about yourself and I hate it 😒because Mrs Afthab are you trying to question my selection?  that's not going to end up good and you know it 😏right ??? Hope you get what im saying. The punishment is going to hurt but I know you like that😏. 
+        Rafuoooo I know we haven't been on good terms for a little bit but now when I think back it was necessary right ? Everything got cleared and we're better than before so all is good but im sorry for letting you go through all that , I won't hurt you like that again ok kunjaa?. I know youre in doubt of yourself because of the results and all but it's okay kunjaaami ,youre making everyone proud just by being you , it's just an exam and it doesn't define your value kunjaaa it'll never do too. Everything is going to turn out to be better yaaar all is good , just breathe and think of me on the sideline cheering for you like your No.1 fan as always 🤭. I'll always be proud of my baby girl no matter what ,I'll always defend you too . I lovee you to no extent 🫠 you're my home and you're my peace and you're my dream and not a nightmare like you think you're . 
+        Hope this day will get just better for you and you get whatever you ever wish for 🫠 because you deserve every bit of it EVERY FUCKING THING.💋😚</p>
+
+    </section>
+
+    <!-- The three memories are at the top of script.js. -->
+    <section class="constellation-section">
+      <h2>Our little constellation ✨</h2>
+      <p>Find the three pink stars. Each one holds a memory.</p>
+
+      <div id="game-area">
+        <svg
+          class="star-lines"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <polyline id="star-path" points=""></polyline>
+        </svg>
+      </div>
+
+      <p id="star-count" aria-live="polite">0 of 3 stars found</p>
+
+      <article id="memory-card" class="memory-card" hidden>
+        <h3 id="memory-title"></h3>
+        <p id="memory-text"></p>
+        <img id="memory-photo" alt="" hidden>
+      </article>
+    </section>
+
+    <section class="note-section">
+      <button
+        type="button"
+        aria-controls="second-note"
+        aria-expanded="false"
+        onclick="showSection('second-note', this)"
+      >
+        One more thing 🤍
+      </button>
+
+      <!-- EDIT: Second letter -->
+      <div id="second-note" class="letter second-letter" hidden>
+        <p>Hellooo guyysss welcome back to my YouTube channel soooo today we're going cho discuss about my beautiful wife  Mrs Afthab 🤭 sooo she was born on this same day 20 years back yesssss 20 years broooo my girl is 20 years old🫠 can you even believe it ???? My little girl is 20......🫠🫠🤌🏻 she's not that much old though she's still my little girl 🫠🤭. You know how lucky im to have her as mine and how privileged im to call her mine 🫠sometimes I even ask myself that "do i deserve her"? Because she's sooo goood yaaar sooo goood , I dont know what have I done to be this lucky🫠 how she takes care of her grandparents ,how loving she's and how she treats everyone 🤌🏻i envy her sometimes ,her energy and her charisma yaaar, how she just lit up every room she enters , she's sooo polite to everyone maan like , she's sooo fucking extroverted 🤭🤣🤣 sometimes im afraid of her because how can she talks to this much people without dropping her smile like genuine smile not a fake one she's the favourite of everyone 🫠it's fricking terrifying 😱🫪.  I want that trait in our children yaaar i want them to be like their mama because even some people know her mom and dad through her not vice versa 🫪broo it's like she's the popular one 🤣🤣. 
+          I love her to no extent yaaar not just her body , her. Sometimes I make her feel that I only want her body , because im a shitty person 🥲, it's just youre too hot to ignore 🤭. Like you said my biggest turn on is just you breathing because my wife is just too sexy to ignore😏. 
+          That's it baby have a great birthday 🫠 hope you've the best birthday till now and ill try to make it improve after every year 🫠. If im alive and kicking I'll always be proud of you and will try my best to be the man of your dreams😚💋</p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <p>No matter how far I am today, you are never alone.
+      You’re my calm. You’re my home. You’re all mine.</p>
+    </section>
+
+    <section class="calm-section">
+      <p class="calm-title">Touch the moon 🌙</p>
+
+      <button
+        class="moon"
+        type="button"
+        aria-label="Touch the moon"
+        aria-controls="calm-text"
+        aria-expanded="false"
+        onclick="showSection('calm-text', this)"
+      ></button>
+
+      <p id="calm-text" class="calm-text" hidden>
+        You’re safe.<br>
+        You’re enough.<br>
+        I’m right here.
+      </p>
+    </section>
+
+    <section class="if-there">
+      <h2>If I were there</h2>
+      <p>I could've saw how bright you shone from seeing this and how much youre crying right now , I could've saw that little girl being happy 🫠</p>
+    </section>
+
+    <section class="final-section">
+      <button
+        type="button"
+        aria-controls="prayer"
+        aria-expanded="false"
+        onclick="showSection('prayer', this)"
+      >
+        One last thing 🌙
+      </button>
+
+      <!-- EDIT: Change the name in the prayer too. -->
+      <div id="prayer" class="prayer" hidden>
+        <h2>A quiet prayer</h2>
+        <p>Ya Allah, bless Rafana with the best of health, happiness,
+        and success in this life and the Hereafter.
+        Grant them strength, wisdom, and a life filled with Your light and mercy.</p>
+        <p class="ameen">Ameen.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
